@@ -37,6 +37,13 @@
   background-position: right center;
 }
 
+.font-cursive-display {
+  font-family: var(--font-wordmark);
+  font-style: italic;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
 /* Tactile bespoke card glow & hairline transition */
 .bespoke-card {
   position: relative;

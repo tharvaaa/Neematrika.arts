@@ -1,4 +1,4 @@
-import { CheckCircle2, Mail, MapPin, Clock } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Clock, Instagram, Mail, MapPin } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { ATELIER_IMAGE } from '../data/catalog';
@@ -68,13 +68,28 @@ export function ContactPage({ onBackToShop }: ContactPageProps) {
                   </p>
                 </div>
               </div>
-              <div className="py-3.5 pb-0 flex items-start gap-3">
+              <div className="py-3.5 flex items-start gap-3">
                 <Clock className="w-4 h-4 text-[#556347] mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
                   <p className="font-bold text-[#23291E]">Consultation Hours</p>
                   <p className="font-medium text-[#424B3A]">
                     Tuesday – Sunday · 10:30 AM to 6:30 PM IST
                   </p>
+                </div>
+              </div>
+              <div className="py-3.5 pb-0 flex items-start gap-3">
+                <Instagram className="w-4 h-4 text-[#556347] mt-0.5 shrink-0" aria-hidden="true" />
+                <div>
+                  <p className="font-bold text-[#23291E]">Instagram Studio Page</p>
+                  <a
+                    href="https://www.instagram.com/neematrika.arts?dmpr=MWc0Z2E0bGlvbTR0Zw=="
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-bold text-[#647356] hover:text-[#23291E] underline underline-offset-4 decoration-[#7D8C6E] transition-colors"
+                  >
+                    @neematrika.arts
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </div>

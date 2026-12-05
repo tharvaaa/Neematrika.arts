@@ -57,12 +57,12 @@ export function HeroSection({ onExploreCatalog, onGoToContact }: HeroSectionProp
               Bespoke Atelier · Handcrafted to Order
             </p>
 
-            <h1 className="text-[clamp(2.1rem,3.6vw,3.25rem)] font-bold leading-[1.08] tracking-tight text-[#23291E]">
+            <h1 className="font-cursive-display text-[clamp(1.85rem,2.75vw,2.6rem)] leading-[1.12] tracking-[0.04em] text-[#23291E]">
               Tactile Everyday Objects, Tailored to Your Mark.
             </h1>
 
             <p className="text-[15px] sm:text-base font-medium leading-relaxed text-[#424B3A] max-w-md">
-              Neematrika Arts crafts small-batch lighters, sculpted ceramic ashtrays, structured mobile purses, and monogrammed AirPods covers in sage-olive and warm sand finishes.
+              Neematrika Arts crafts small-batch lighters, sculpted ceramic ashtrays, structured mobile purses, and monogrammed AirPods covers.
             </p>
           </div>
 
