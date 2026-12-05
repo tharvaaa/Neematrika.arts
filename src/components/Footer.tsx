@@ -10,7 +10,7 @@ export function Footer({ onNavigate, onOpenBag }: FooterProps) {
     <footer className="mt-12 bg-[#EAE3D2] border-t border-[#B5C0A8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="space-y-1.5">
-          <span className="wordmark-sheen text-2xl font-bold tracking-[0.12em] block">
+          <span className="wordmark-sheen text-xl sm:text-2xl font-bold italic uppercase tracking-[0.12em] block">
             Neematrika Arts
           </span>
           <p className="text-xs font-bold text-[#464F3E]">

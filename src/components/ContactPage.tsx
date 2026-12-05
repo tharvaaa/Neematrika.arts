@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle2, Clock, Instagram, Mail, MapPin } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Instagram, Mail } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { ATELIER_IMAGE } from '../data/catalog';
@@ -43,7 +43,7 @@ export function ContactPage({ onBackToShop }: ContactPageProps) {
               <p className="text-xs font-bold tracking-[0.14em] text-[#556347]">
                 Private Commissions · Atelier Desk
               </p>
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#23291E] leading-[1.1]">
+              <h1 className="font-cursive-display text-3xl sm:text-4xl tracking-[0.04em] text-[#23291E] leading-[1.1]">
                 Speak With Our Studio Artisans
               </h1>
               <p className="text-sm sm:text-[15px] font-medium leading-relaxed text-[#424B3A]">
@@ -57,24 +57,6 @@ export function ContactPage({ onBackToShop }: ContactPageProps) {
                 <div>
                   <p className="font-bold text-[#23291E]">Direct Studio Email</p>
                   <p className="font-medium text-[#424B3A]">studio@neematrikaarts.com</p>
-                </div>
-              </div>
-              <div className="py-3.5 flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#556347] mt-0.5 shrink-0" aria-hidden="true" />
-                <div>
-                  <p className="font-bold text-[#23291E]">Studio Location</p>
-                  <p className="font-medium text-[#424B3A]">
-                    Indiranagar Craft Lane, Bengaluru · Worldwide Insured Dispatch
-                  </p>
-                </div>
-              </div>
-              <div className="py-3.5 flex items-start gap-3">
-                <Clock className="w-4 h-4 text-[#556347] mt-0.5 shrink-0" aria-hidden="true" />
-                <div>
-                  <p className="font-bold text-[#23291E]">Consultation Hours</p>
-                  <p className="font-medium text-[#424B3A]">
-                    Tuesday – Sunday · 10:30 AM to 6:30 PM IST
-                  </p>
                 </div>
               </div>
               <div className="py-3.5 pb-0 flex items-start gap-3">
