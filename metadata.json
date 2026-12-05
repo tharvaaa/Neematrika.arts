@@ -1,0 +1,6 @@
+{
+  "name": "Neematrika Arts",
+  "description": "Bespoke studio crafting custom engraved lighters, sculptural stoneware ashtrays, artisanal mobile purses, and monogrammed AirPods covers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
