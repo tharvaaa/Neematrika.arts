@@ -103,17 +103,17 @@ export function CustomizerDrawer({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 360, damping: 36 }}
-            className="relative z-10 w-full max-w-xl h-full bg-[#F9F6EE] border-l border-[#B5C0A8] flex flex-col shadow-2xl"
+            className="relative z-10 w-full max-w-xl h-dvh bg-[#F9F6EE] border-l border-[#B5C0A8] flex flex-col shadow-2xl"
           >
             {/* Header */}
-            <div className="px-6 py-5 border-b border-[#B5C0A8] bg-[#EAE3D2]/60 flex items-center justify-between gap-4">
-              <div>
+            <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-[#B5C0A8] bg-[#EAE3D2]/60 flex items-center justify-between gap-4">
+              <div className="min-w-0">
                 <p className="text-xs font-bold text-[#556347]">
                   {product.category} · Bespoke Studio
                 </p>
                 <h2
                   id="customizer-drawer-title"
-                  className="text-lg sm:text-xl font-bold text-[#23291E]"
+                  className="text-base sm:text-xl font-bold text-[#23291E] truncate"
                 >
                   {product.name}
                 </h2>
@@ -123,7 +123,7 @@ export function CustomizerDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close customizer"
-                className="w-10 h-10 rounded-lg border border-[#B5C0A8] bg-[#F4F0E6] hover:bg-[#EAE3D2] text-[#23291E] flex items-center justify-center transition-colors shrink-0"
+                className="w-11 h-11 rounded-lg border border-[#B5C0A8] bg-[#F4F0E6] hover:bg-[#EAE3D2] text-[#23291E] flex items-center justify-center transition-colors shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -133,7 +133,7 @@ export function CustomizerDrawer({
             <form
               id="customizer-form"
               onSubmit={handleConfirmAdd}
-              className="flex-1 overflow-y-auto px-6 py-6 space-y-6"
+              className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6"
             >
               {/* Live Studio Preview Stage */}
               <div className="rounded-xl overflow-hidden border border-[#B5C0A8] bg-[#EAE3D2]">
@@ -252,7 +252,7 @@ export function CustomizerDrawer({
                   id="custom-fit-select"
                   value={fitOption}
                   onChange={(e) => setFitOption(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold text-[#23291E]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold text-[#23291E]"
                 >
                   {product.fitOptions.map((opt) => (
                     <option key={opt} value={opt}>
@@ -268,7 +268,7 @@ export function CustomizerDrawer({
                   4. Artwork Motif &amp; Monogram
                 </label>
 
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {MOTIF_OPTIONS.map((opt) => {
                     const isSelected = opt.id === motif.id;
                     return (
@@ -276,7 +276,7 @@ export function CustomizerDrawer({
                         key={opt.id}
                         type="button"
                         onClick={() => setMotif(opt)}
-                        className={`px-3 py-2.5 rounded-lg border text-left transition-all duration-150 flex items-center justify-between gap-2 ${
+                        className={`min-h-[44px] px-3 py-2.5 rounded-lg border text-left transition-all duration-150 flex items-center justify-between gap-2 ${
                           isSelected
                             ? 'bg-[#EAE3D2] border-[#647356] ring-1 ring-[#647356]'
                             : 'bg-[#F4F0E6] border-[#B5C0A8] hover:border-[#7D8C6E]'
@@ -307,7 +307,7 @@ export function CustomizerDrawer({
                     value={monogram}
                     onChange={(e) => setMonogram(e.target.value)}
                     placeholder="e.g. N.A. or 14.12.26"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold text-[#23291E] placeholder:text-[#7D8C6E]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold text-[#23291E] placeholder:text-[#7D8C6E]"
                   />
                 </div>
               </div>
@@ -341,12 +341,14 @@ export function CustomizerDrawer({
                           >
                             {isSelected && <Check className="w-2.5 h-2.5" />}
                           </span>
-                          <span className="text-xs sm:text-sm font-bold text-[#23291E] truncate">
-                            {slot.label}
-                          </span>
-                          <span className="text-xs font-semibold text-[#556347] whitespace-nowrap">
-                            · {slot.shipDate}
-                          </span>
+                          <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2 min-w-0">
+                            <span className="text-xs sm:text-sm font-bold text-[#23291E] truncate">
+                              {slot.label}
+                            </span>
+                            <span className="text-xs font-semibold text-[#556347] whitespace-nowrap">
+                              {slot.shipDate}
+                            </span>
+                          </div>
                         </div>
                         <span className="text-xs font-bold tabular-nums text-[#23291E] shrink-0">
                           {slot.extraCost === 0 ? 'Standard' : `+${formatINR(slot.extraCost)}`}
@@ -371,13 +373,13 @@ export function CustomizerDrawer({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Share font preference, monogram placement, or gift enclosure wording..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-medium text-[#23291E] placeholder:text-[#7D8C6E]"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-medium text-[#23291E] placeholder:text-[#7D8C6E]"
                 />
               </div>
             </form>
 
             {/* Footer Action Bar */}
-            <div className="px-6 py-4 border-t border-[#B5C0A8] bg-[#EAE3D2]/80 flex items-center justify-between gap-4">
+            <div className="px-4 sm:px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[#B5C0A8] bg-[#EAE3D2]/80 flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-bold text-[#556347]">Bespoke Total</p>
                 <p className="text-xl font-bold tabular-nums text-[#23291E]">
@@ -388,7 +390,7 @@ export function CustomizerDrawer({
               <button
                 type="submit"
                 form="customizer-form"
-                className="px-6 py-3 rounded-lg bg-[#647356] hover:bg-[#526045] active:scale-[0.98] text-[#F9F6EE] text-sm font-bold whitespace-nowrap transition-all duration-200 shadow-[0_8px_20px_-6px_rgba(100,115,86,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#23291E]"
+                className="min-h-[46px] px-5 sm:px-6 py-3 rounded-lg bg-[#647356] hover:bg-[#526045] active:scale-[0.98] text-[#F9F6EE] text-sm font-bold whitespace-nowrap transition-all duration-200 shadow-[0_8px_20px_-6px_rgba(100,115,86,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#23291E]"
               >
                 Add to Booking Bag
               </button>

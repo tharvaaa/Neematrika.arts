@@ -6,11 +6,13 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     font-family: var(--font-sans);
     background-color: #F4F0E6;
     color: #23291E;
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -20,7 +22,17 @@
   button:not(:disabled),
   a[href] {
     cursor: pointer;
+    touch-action: manipulation;
   }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .wordmark-sheen {

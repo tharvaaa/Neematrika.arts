@@ -64,10 +64,10 @@ export function BookingBagDrawer({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 360, damping: 36 }}
-            className="relative z-10 w-full max-w-lg h-full bg-[#F9F6EE] border-l border-[#B5C0A8] flex flex-col shadow-2xl"
+            className="relative z-10 w-full max-w-lg h-dvh bg-[#F9F6EE] border-l border-[#B5C0A8] flex flex-col shadow-2xl"
           >
             {/* Header */}
-            <div className="px-6 py-5 border-b border-[#B5C0A8] bg-[#EAE3D2]/60 flex items-center justify-between gap-4">
+            <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-[#B5C0A8] bg-[#EAE3D2]/60 flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-bold text-[#556347]">
                   Reserved Atelier Pieces · <span className="tabular-nums">{totalCount}</span> Items
@@ -84,14 +84,14 @@ export function BookingBagDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close booking bag"
-                className="w-10 h-10 rounded-lg border border-[#B5C0A8] bg-[#F4F0E6] hover:bg-[#EAE3D2] text-[#23291E] flex items-center justify-center transition-colors shrink-0"
+                className="w-11 h-11 rounded-lg border border-[#B5C0A8] bg-[#F4F0E6] hover:bg-[#EAE3D2] text-[#23291E] flex items-center justify-center transition-colors shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Items List */}
-            <div className="flex-1 overflow-y-auto px-6 py-6">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-6">
               {items.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
                   <p className="text-lg font-bold text-[#23291E]">
@@ -169,7 +169,7 @@ export function BookingBagDrawer({
                               type="button"
                               aria-label={`Decrease quantity for ${item.product.name}`}
                               onClick={() => onUpdateQuantity(item.cartItemId, -1)}
-                              className="w-8 h-8 flex items-center justify-center text-[#23291E] hover:bg-[#EAE3D2] rounded-l-lg transition-colors"
+                              className="w-11 h-11 sm:w-9 sm:h-9 flex items-center justify-center text-[#23291E] hover:bg-[#EAE3D2] rounded-l-lg transition-colors"
                             >
                               <Minus className="w-3.5 h-3.5" />
                             </button>
@@ -180,7 +180,7 @@ export function BookingBagDrawer({
                               type="button"
                               aria-label={`Increase quantity for ${item.product.name}`}
                               onClick={() => onUpdateQuantity(item.cartItemId, 1)}
-                              className="w-8 h-8 flex items-center justify-center text-[#23291E] hover:bg-[#EAE3D2] rounded-r-lg transition-colors"
+                              className="w-11 h-11 sm:w-9 sm:h-9 flex items-center justify-center text-[#23291E] hover:bg-[#EAE3D2] rounded-r-lg transition-colors"
                             >
                               <Plus className="w-3.5 h-3.5" />
                             </button>
@@ -189,7 +189,7 @@ export function BookingBagDrawer({
                           <button
                             type="button"
                             onClick={() => onRemoveItem(item.cartItemId)}
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#556347] hover:text-[#23291E] transition-colors"
+                            className="min-h-[44px] px-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#556347] hover:text-[#23291E] transition-colors"
                           >
                             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                             Remove
@@ -204,7 +204,7 @@ export function BookingBagDrawer({
 
             {/* Checkout Summary Footer */}
             {items.length > 0 && (
-              <div className="px-6 py-5 border-t border-[#B5C0A8] bg-[#EAE3D2]/80 space-y-4">
+              <div className="px-4 sm:px-6 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-[#B5C0A8] bg-[#EAE3D2]/80 space-y-4">
                 <div className="space-y-1.5 text-sm">
                   <div className="flex items-center justify-between font-bold text-[#424B3A]">
                     <span>Insured Studio Packaging &amp; Shipping</span>
@@ -219,7 +219,7 @@ export function BookingBagDrawer({
                 <button
                   type="button"
                   onClick={onProceedToPayment}
-                  className="w-full py-3.5 px-6 rounded-lg bg-[#647356] hover:bg-[#526045] active:scale-[0.99] text-[#F9F6EE] text-sm font-bold transition-all duration-200 shadow-[0_10px_24px_-8px_rgba(100,115,86,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#23291E]"
+                  className="w-full min-h-[48px] py-3.5 px-6 rounded-lg bg-[#647356] hover:bg-[#526045] active:scale-[0.99] text-[#F9F6EE] text-sm font-bold transition-all duration-200 shadow-[0_10px_24px_-8px_rgba(100,115,86,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#23291E]"
                 >
                   Proceed to Booking Payment
                 </button>

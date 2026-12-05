@@ -167,7 +167,7 @@ export function ContactPage({ onBackToShop }: ContactPageProps) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Ananya Sharma"
-                    className="w-full px-4 py-3 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold text-[#23291E] placeholder:text-[#7D8C6E]"
+                    className="w-full min-h-[44px] px-4 py-3 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold text-[#23291E] placeholder:text-[#7D8C6E]"
                   />
                 </div>
 
@@ -181,7 +181,7 @@ export function ContactPage({ onBackToShop }: ContactPageProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="ananya@studio.com"
-                    className="w-full px-4 py-3 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold text-[#23291E] placeholder:text-[#7D8C6E]"
+                    className="w-full min-h-[44px] px-4 py-3 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold text-[#23291E] placeholder:text-[#7D8C6E]"
                   />
                 </div>
               </div>
@@ -195,7 +195,7 @@ export function ContactPage({ onBackToShop }: ContactPageProps) {
                     id="contact-piece"
                     value={pieceType}
                     onChange={(e) => setPieceType(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold text-[#23291E]"
+                    className="w-full min-h-[44px] px-4 py-3 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold text-[#23291E]"
                   >
                     <option value="Custom Lighter">Custom Lighter</option>
                     <option value="Custom Ashtray">Custom Ashtray</option>
@@ -214,7 +214,7 @@ export function ContactPage({ onBackToShop }: ContactPageProps) {
                     type="date"
                     value={preferredDate}
                     onChange={(e) => setPreferredDate(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold text-[#23291E]"
+                    className="w-full min-h-[44px] px-4 py-3 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold text-[#23291E]"
                   />
                 </div>
               </div>
@@ -229,7 +229,7 @@ export function ContactPage({ onBackToShop }: ContactPageProps) {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Describe your preferred finish, custom artwork or monogram details, and quantity..."
-                  className="w-full px-4 py-3 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-medium text-[#23291E] placeholder:text-[#7D8C6E]"
+                  className="w-full px-4 py-3 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-medium text-[#23291E] placeholder:text-[#7D8C6E]"
                 />
               </div>
 
@@ -239,13 +239,13 @@ export function ContactPage({ onBackToShop }: ContactPageProps) {
                 </p>
               )}
 
-              <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+              <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <span className="text-xs font-bold text-[#556347]">
                   Replies within 24 hours · Custom sketch proof included
                 </span>
                 <button
                   type="submit"
-                  className="px-7 py-3.5 rounded-lg bg-[#647356] hover:bg-[#526045] active:scale-[0.98] text-[#F9F6EE] text-sm font-bold whitespace-nowrap transition-all duration-200 shadow-[0_10px_24px_-8px_rgba(100,115,86,0.45)]"
+                  className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-lg bg-[#647356] hover:bg-[#526045] active:scale-[0.98] text-[#F9F6EE] text-sm font-bold whitespace-nowrap transition-all duration-200 shadow-[0_10px_24px_-8px_rgba(100,115,86,0.45)]"
                 >
                   Submit Commission Request
                 </button>

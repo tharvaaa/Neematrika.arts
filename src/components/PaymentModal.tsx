@@ -102,7 +102,7 @@ export function PaymentModal({
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="payment-modal-title"
@@ -119,21 +119,21 @@ export function PaymentModal({
 
           {/* Modal Dialog */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            initial={{ opacity: 0, scale: 0.98, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            exit={{ opacity: 0, scale: 0.98, y: 20 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#F9F6EE] border border-[#B5C0A8] shadow-2xl"
+            className="relative z-10 w-full max-w-2xl max-h-[92dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[#F9F6EE] border border-[#B5C0A8] shadow-2xl"
           >
             {/* Header */}
-            <div className="sticky top-0 z-10 px-6 py-5 bg-[#EAE3D2] border-b border-[#B5C0A8] flex items-center justify-between gap-4">
+            <div className="sticky top-0 z-10 px-4 sm:px-6 py-4 sm:py-5 bg-[#EAE3D2] border-b border-[#B5C0A8] flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-bold text-[#556347]">
                   Neematrika Arts · Bespoke Checkout
                 </p>
                 <h2
                   id="payment-modal-title"
-                  className="text-lg sm:text-xl font-bold text-[#23291E]"
+                  className="text-base sm:text-xl font-bold text-[#23291E]"
                 >
                   {confirmedReceipt ? 'Studio Booking Confirmed' : 'Complete Your Custom Booking'}
                 </h2>
@@ -142,7 +142,7 @@ export function PaymentModal({
                 type="button"
                 onClick={confirmedReceipt ? handleDone : onClose}
                 aria-label="Close payment modal"
-                className="w-10 h-10 rounded-lg border border-[#B5C0A8] bg-[#F4F0E6] hover:bg-[#EAE3D2] text-[#23291E] flex items-center justify-center transition-colors shrink-0"
+                className="w-11 h-11 rounded-lg border border-[#B5C0A8] bg-[#F4F0E6] hover:bg-[#EAE3D2] text-[#23291E] flex items-center justify-center transition-colors shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -217,7 +217,7 @@ export function PaymentModal({
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6">
+              <form onSubmit={handleSubmit} className="p-4 sm:p-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-6">
                 {/* Summary Strip */}
                 <div className="p-4 rounded-xl bg-[#EAE3D2]/75 border border-[#B5C0A8] flex flex-wrap items-center justify-between gap-3">
                   <span className="text-sm font-bold text-[#23291E]">
@@ -244,7 +244,7 @@ export function PaymentModal({
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder="Aarav Mehta"
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold text-[#23291E]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold text-[#23291E]"
                       />
                     </div>
                     <div className="space-y-1">
@@ -257,7 +257,7 @@ export function PaymentModal({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@domain.com"
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold text-[#23291E]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold text-[#23291E]"
                       />
                     </div>
                     <div className="space-y-1">
@@ -269,8 +269,8 @@ export function PaymentModal({
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+1 555 234 5678"
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold text-[#23291E]"
+                        placeholder="+91 98765 43210"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold text-[#23291E]"
                       />
                     </div>
                     <div className="space-y-1">
@@ -283,7 +283,7 @@ export function PaymentModal({
                         value={cityPostal}
                         onChange={(e) => setCityPostal(e.target.value)}
                         placeholder="Bengaluru 560038"
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold text-[#23291E]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold text-[#23291E]"
                       />
                     </div>
                   </div>
@@ -297,7 +297,7 @@ export function PaymentModal({
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="14 Indiranagar 100ft Road, Apt 4B"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold text-[#23291E]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold text-[#23291E]"
                     />
                   </div>
                 </div>
@@ -350,7 +350,7 @@ export function PaymentModal({
                           value={cardNumber}
                           onChange={(e) => setCardNumber(e.target.value)}
                           placeholder="4532 8910 2231 4412"
-                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold tabular-nums text-[#23291E]"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold tabular-nums text-[#23291E]"
                         />
                       </div>
                       <div className="space-y-1">
@@ -364,7 +364,7 @@ export function PaymentModal({
                           value={cardExpiry}
                           onChange={(e) => setCardExpiry(e.target.value)}
                           placeholder="09/28"
-                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold tabular-nums text-[#23291E]"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold tabular-nums text-[#23291E]"
                         />
                       </div>
                       <div className="space-y-1">
@@ -378,7 +378,7 @@ export function PaymentModal({
                           value={cardCvc}
                           onChange={(e) => setCardCvc(e.target.value)}
                           placeholder="412"
-                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold tabular-nums text-[#23291E]"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold tabular-nums text-[#23291E]"
                         />
                       </div>
                     </div>

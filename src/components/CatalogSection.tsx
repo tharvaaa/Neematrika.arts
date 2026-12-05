@@ -54,7 +54,7 @@ export function CatalogSection({
         <div
           role="tablist"
           aria-label="Filter bespoke products by category"
-          className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-[#EAE3D2] border border-[#B5C0A8]"
+          className="flex items-center gap-1.5 p-1.5 rounded-xl bg-[#EAE3D2] border border-[#B5C0A8] overflow-x-auto no-scrollbar max-w-full"
         >
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
@@ -65,7 +65,7 @@ export function CatalogSection({
                 aria-selected={isActive}
                 type="button"
                 onClick={() => onSelectCategory(category)}
-                className={`relative px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#23291E] ${
+                className={`relative min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#23291E] ${
                   isActive
                     ? 'text-[#F9F6EE]'
                     : 'text-[#23291E] hover:text-[#526045]'
@@ -151,12 +151,12 @@ export function CatalogSection({
                   </div>
 
                   {/* Interactive Finish Preview + Customize CTA */}
-                  <div className="pt-4 border-t border-[#B5C0A8]/75 flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex items-center gap-2.5">
+                  <div className="pt-4 border-t border-[#B5C0A8]/75 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex items-center justify-between sm:justify-start gap-3">
                       <span className="text-xs font-bold text-[#424B3A]">
                         Finish: {activeSwatch.name}
                       </span>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         {product.swatches.map((swatch) => {
                           const selected = swatch.id === activeSwatch.id;
                           return (
@@ -165,7 +165,7 @@ export function CatalogSection({
                               type="button"
                               aria-label={`Select ${swatch.name} finish for ${product.name}`}
                               onClick={() => handleCardSwatchClick(product.id, swatch)}
-                              className={`w-5 h-5 rounded-md border transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#23291E] ${
+                              className={`w-7 h-7 sm:w-6 sm:h-6 rounded-md border transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#23291E] ${
                                 selected
                                   ? 'scale-110 border-[#23291E] ring-2 ring-[#7D8C6E]/60'
                                   : 'border-[#B5C0A8] hover:scale-105'
@@ -180,7 +180,7 @@ export function CatalogSection({
                     <button
                       type="button"
                       onClick={() => onOpenCustomizer(product, activeSwatch)}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#647356] hover:bg-[#526045] active:scale-[0.98] text-[#F9F6EE] text-sm font-bold whitespace-nowrap shrink-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#23291E]"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#647356] hover:bg-[#526045] active:scale-[0.98] text-[#F9F6EE] text-sm font-bold whitespace-nowrap shrink-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#23291E]"
                     >
                       <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
                       Customize &amp; Book

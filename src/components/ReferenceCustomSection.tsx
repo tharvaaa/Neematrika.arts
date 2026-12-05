@@ -356,7 +356,7 @@ export function ReferenceCustomSection({
                         type="button"
                         aria-label={`Select ${sw.name}`}
                         onClick={() => setSelectedSwatch(sw)}
-                        className={`w-8 h-8 rounded-lg border transition-transform ${
+                        className={`w-10 h-10 sm:w-8 sm:h-8 rounded-lg border transition-transform ${
                           active
                             ? 'scale-105 border-[#23291E] ring-2 ring-[#7D8C6E]/60'
                             : 'border-[#B5C0A8] hover:scale-105'
@@ -382,7 +382,7 @@ export function ReferenceCustomSection({
                     const found = HARDWARE_OPTIONS.find((h) => h.id === e.target.value);
                     if (found) setSelectedHardware(found);
                   }}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-xs sm:text-sm font-bold text-[#23291E]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold text-[#23291E]"
                 >
                   {HARDWARE_OPTIONS.map((hw) => (
                     <option key={hw.id} value={hw.id}>
@@ -443,7 +443,7 @@ export function ReferenceCustomSection({
                   value={monogram}
                   onChange={(e) => setMonogram(e.target.value)}
                   placeholder="e.g. R.K. or 2026"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-bold text-[#23291E] placeholder:text-[#7D8C6E]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-bold text-[#23291E] placeholder:text-[#7D8C6E]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -459,7 +459,7 @@ export function ReferenceCustomSection({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Center on front lid, keep sage background..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-sm font-medium text-[#23291E] placeholder:text-[#7D8C6E]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#F4F0E6] border border-[#B5C0A8] focus:border-[#647356] focus:outline-none text-base sm:text-sm font-medium text-[#23291E] placeholder:text-[#7D8C6E]"
                 />
               </div>
             </div>
@@ -471,7 +471,7 @@ export function ReferenceCustomSection({
             )}
 
             {/* Footer Action & Price */}
-            <div className="pt-4 border-t border-[#B5C0A8] flex flex-wrap items-center justify-between gap-4">
+            <div className="pt-4 border-t border-[#B5C0A8] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-bold text-[#556347]">
                   Custom Reference Quote (₹500 – ₹1,500)
@@ -483,7 +483,7 @@ export function ReferenceCustomSection({
 
               <button
                 type="submit"
-                className="px-6 py-3.5 rounded-lg bg-[#647356] hover:bg-[#526045] active:scale-[0.98] text-[#F9F6EE] text-sm font-bold whitespace-nowrap transition-all duration-200 shadow-[0_10px_24px_-8px_rgba(100,115,86,0.45)]"
+                className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-lg bg-[#647356] hover:bg-[#526045] active:scale-[0.98] text-[#F9F6EE] text-sm font-bold whitespace-nowrap transition-all duration-200 shadow-[0_10px_24px_-8px_rgba(100,115,86,0.45)]"
               >
                 Add Custom Creation to Bag
               </button>

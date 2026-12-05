@@ -66,11 +66,11 @@ export function HeroSection({ onExploreCatalog, onGoToContact }: HeroSectionProp
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3.5 pt-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
             <button
               type="button"
               onClick={() => onExploreCatalog('All Pieces')}
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-[#647356] hover:bg-[#526045] active:scale-[0.98] text-[#F9F6EE] text-sm font-bold whitespace-nowrap shrink-0 transition-all duration-200 shadow-[0_10px_24px_-8px_rgba(100,115,86,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#23291E]"
+              className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-[#647356] hover:bg-[#526045] active:scale-[0.98] text-[#F9F6EE] text-sm font-bold whitespace-nowrap shrink-0 transition-all duration-200 shadow-[0_10px_24px_-8px_rgba(100,115,86,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#23291E]"
             >
               Customize &amp; Book
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -79,7 +79,7 @@ export function HeroSection({ onExploreCatalog, onGoToContact }: HeroSectionProp
             <button
               type="button"
               onClick={onGoToContact}
-              className="px-5 py-3.5 rounded-lg bg-[#F9F6EE]/85 hover:bg-[#F9F6EE] border border-[#7D8C6E] text-[#23291E] text-sm font-bold whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#647356]"
+              className="w-full sm:w-auto min-h-[46px] px-5 py-3.5 rounded-lg bg-[#F9F6EE]/85 hover:bg-[#F9F6EE] border border-[#7D8C6E] text-[#23291E] text-sm font-bold text-center whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#647356]"
             >
               Private Commissions
             </button>
